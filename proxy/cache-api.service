@@ -1,0 +1,12 @@
+[Unit]
+Description=Cache API Proxy Service
+After=network.target valkey.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/bin/cache-api.py
+Restart=always
+Environment="CONFIG_PATH=/etc/cache-api/config.yaml"
+
+[Install]
+WantedBy=multi-user.target

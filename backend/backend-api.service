@@ -1,0 +1,12 @@
+[Unit]
+Description=Go Backend API Service
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/backend-api
+Restart=always
+Environment="CONFIG_PATH=/etc/backend-api/config.yaml"
+
+[Install]
+WantedBy=multi-user.target
